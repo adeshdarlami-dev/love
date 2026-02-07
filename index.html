@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Angel Maya 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  color:#fff;
+}
+
+/* Falling hearts */
+.heart{
+  position:fixed;
+  top:-20px;
+  animation:fall linear infinite;
+  opacity:0.85;
+}
+@keyframes fall{
+  0%{transform:translateY(-10px);}
+  100%{transform:translateY(110vh);}
+}
+
+/* Slider */
+.slider{
+  width:100%;
+  height:100vh;
+  display:flex;
+  transition:transform 1s ease-in-out;
+}
+
+.slide{
+  min-width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  opacity:0;
+  transition:opacity 1.3s ease;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(10px);
+  border-radius:26px;
+  padding:30px;
+  max-width:540px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+  font-size:2.2rem;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:1.1rem;
+  line-height:1.75;
+}
+
+/* Teddy */
+.teddy{
+  font-size:90px;
+  margin-bottom:10px;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+/* Button */
+button{
+  margin-top:22px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+button:active{transform:scale(0.95);}
+
+/* Mobile */
+@media(max-width:480px){
+  h1{font-size:1.8rem;}
+  p{font-size:1rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <div class="card">
+      <div class="teddy">🧸</div>
+      <h1>My Angel Maya 💖</h1>
+      <p>
+        This little teddy is here for you, baby 🧸💕  
+        Just like him, I wish I could hold you close, protect you,
+        and remind you every single day how precious you are to me.  
+        <br><br>
+        You’re not just my love… you’re my comfort, my safe place,
+        and the soft smile my heart looks for every time 💗
+      </p>
+      <button onclick="nextSlide()">Next 💞</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="card">
+      <h1>Happy Rose Day, Baby 🌹</h1>
+      <p>
+        Maya, my angel, my beautiful rose 🌸  
+        Your presence makes my world brighter and calmer at the same time.  
+        <br><br>
+        You’re my baby when you’re soft,  
+        my boss when you scold me 😌,  
+        my senior when you guide me,  
+        and my angel when you love me the way only you can 💕  
+        <br><br>
+        Every part of you is special to me, and I cherish you more than words can say 💖
+      </p>
+      <button onclick="nextSlide()">Next 💗</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="card">
+      <h1>Always Yours ❤️</h1>
+      <p>
+        Baby, just like these hearts falling endlessly 💗  
+        my love for you never stops.  
+        <br><br>
+        You are my angel, my favorite person,
+        my happiness, and my forever comfort 🌷  
+        No matter what the day brings,
+        I’ll always choose you, care for you,
+        and love you deeply, Maya 💞  
+        <br><br>
+        This heart, this love, this me — all yours ❤️
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const slider = document.getElementById("slider");
+
+function nextSlide(){
+  slides[currentSlide].classList.remove("active");
+  currentSlide++;
+  slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+  slides[currentSlide].classList.add("active");
+}
+
+/* Hearts waterfall */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(16+Math.random()*22)+"px";
+  heart.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,240);
+</script>
+
+</body>
+</html>
